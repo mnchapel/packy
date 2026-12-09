@@ -403,13 +403,11 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
         if self._current_batch is None or self.format_label == value:
             return
 
-        old_value = self._current_batch.archiver_format
         self._current_batch.archiver_format = value.format
         self._default_options = FormatOptions.create(value)
-        self._emit_format_changed(
-            old_value,
-            self._current_batch.archiver_format,
-        )
+        # Note: These setters will call `self._emit_format_changed()` through
+        # the connection to Batch established by `_connect_batch_signals()`.
+        # Do not call emit function manually, or it may be called twice.
 
     # -------------------------------------------------------------------------
     @Slot(Archiver.Format, Archiver.Format)
@@ -469,12 +467,10 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
         if self._current_batch is None or self.compression_method_label == value:
             return
 
-        old_value = self._current_batch.archiver_compression_method
         self._current_batch.archiver_compression_method = value.compression_method
-        self._emit_compression_method_changed(
-            old_value,
-            self._current_batch.archiver_compression_method,
-        )
+        # Note: This setter will call `self._emit_compression_method_changed()` through
+        # the connection to Batch established by `_connect_batch_signals()`.
+        # Do not call emit function manually, or it may be called twice.
 
     # -------------------------------------------------------------------------
     @Slot(Archiver.CompressionMethod, Archiver.CompressionMethod)
@@ -516,12 +512,10 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
         if self._current_batch is None or self.compression_level_label == value:
             return
 
-        old_value: Archiver.CompressionLevel = self._current_batch.archiver_compression_level
         self._current_batch.archiver_compression_level = value.compression_level
-        self._emit_compression_level_changed(
-            old_value,
-            self._current_batch.archiver_compression_level,
-        )
+        # Note: This setter will call `self._emit_compression_level_changed()` through
+        # the connection to Batch established by `_connect_batch_signals()`.
+        # Do not call emit function manually, or it may be called twice.
 
     # -------------------------------------------------------------------------
     @Slot(Archiver.CompressionLevel, Archiver.CompressionLevel)
