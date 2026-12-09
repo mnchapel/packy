@@ -9,6 +9,7 @@ See LICENCE.md file for more information.
 # Local application
 from packy.constants.settings_keys import BatchSettings
 from packy.core.archiver import Archiver
+from packy.core.archiver_settings import ArchiverSettings
 from packy.core.configurable import Configurable
 from packy.utils.int_str_enum import IntStrEnum
 
@@ -194,11 +195,9 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
         self.setObjectName(self.__class__.__name__)
 
         self._current_batch: Batch | None = None
-        self._default_format = FormatLabel.ZIP
-        self._default_compression_method = CompressionMethodLabel.STORE
-        self._default_compression_level = CompressionLevelLabel.NORMAL
+        self._default_archiver_settings = ArchiverSettings()
         self._default_options: FormatOptions | None = FormatOptions.create(
-            self._default_format,
+            FormatLabel(self._default_archiver_settings.format),
         )
 
     # -------------------------------------------------------------------------
@@ -314,9 +313,13 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
             case ArchiverConfigModel.Field.FORMAT:
                 self.format_label = FormatLabel(value) if value_is_int else value
             case ArchiverConfigModel.Field.COMPRESSION_METHOD:
-                self.compression_method_label = CompressionMethodLabel(value) if value_is_int else value
+                self.compression_method_label = (
+                    CompressionMethodLabel(value) if value_is_int else value
+                )
             case ArchiverConfigModel.Field.COMPRESSION_LEVEL:
-                self.compression_level_label = CompressionLevelLabel(value) if value_is_int else value
+                self.compression_level_label = (
+                    CompressionLevelLabel(value) if value_is_int else value
+                )
 
     # -------------------------------------------------------------------------
     @override
@@ -386,7 +389,7 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
     def format_label(self) -> FormatLabel:
         """The archive format for the current batch, or the default format."""
         if self._current_batch is None:
-            return self._default_format
+            return FormatLabel(self._default_archiver_settings.format)
         return FormatLabel(self._current_batch.archiver_format)
 
     # -------------------------------------------------------------------------
@@ -448,7 +451,9 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
     def compression_method_label(self) -> CompressionMethodLabel:
         """The compression method for the current batch, or the default method."""
         if self._current_batch is None:
-            return self._default_compression_method
+            return CompressionMethodLabel(
+                self._default_archiver_settings.compression_method,
+            )
         return CompressionMethodLabel(
             self._current_batch.archiver_compression_method,
         )
@@ -493,7 +498,9 @@ class ArchiverConfigModel(QAbstractListModel, Configurable, metaclass=FinalMeta)
     def compression_level_label(self) -> CompressionLevelLabel:
         """The compression level for the current batch, or the default level."""
         if self._current_batch is None:
-            return self._default_compression_level
+            return CompressionLevelLabel(
+                self._default_archiver_settings.compression_level,
+            )
         return CompressionLevelLabel(
             self._current_batch.archiver_compression_level,
         )

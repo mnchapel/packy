@@ -8,6 +8,7 @@ See LICENSE.md file for more information.
 
 # Local application
 from packy.core.archiver import Archiver
+from packy.core.archiver_settings import ArchiverSettings
 from packy.core.batch import Batch
 
 # Third-party
@@ -109,7 +110,7 @@ class TestArchiverSettings:
     def test_defaults_match_archiver_defaults(self) -> None:
         """Default construction exposes the documented default archiver values."""
         # Act
-        settings = Batch.ArchiverSettings()
+        settings = ArchiverSettings()
 
         # Assert
         assert settings.format == Archiver.Format.ZIP
@@ -121,7 +122,7 @@ class TestArchiverSettings:
     def test_text_representations_include_current_values(self) -> None:
         """String, repr, and formatted output expose the current settings values."""
         # Arrange
-        settings = Batch.ArchiverSettings()
+        settings = ArchiverSettings()
         expected_repr = (
             "ArchiverSettings(\n"
             f"  format={settings.format!r},\n"
@@ -214,7 +215,7 @@ class TestBatchRepresentation:
         """Batch string, repr, and formatted output reflect its current observable state."""
         # Arrange
         batch = Batch(tmp_path / "batch.json")
-        settings = Batch.ArchiverSettings()
+        settings = ArchiverSettings()
         expected_repr = (
             "Batch(\n"
             f"  archiver_settings='{settings!r}', \n"
