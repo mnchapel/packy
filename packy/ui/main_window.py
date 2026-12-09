@@ -294,7 +294,7 @@ class MainWindow(QMainWindow):
     def _update_window_title(self) -> None:
         current_batch: Batch | None = self._batch_workspace.current_batch
         if current_batch is not None:
-            self.setWindowTitle(current_batch.display_name + " - PackY")
+            self.setWindowTitle(current_batch.display_name + "[*] - PackY")
             self.setWindowFilePath(str(current_batch.file_path))
             self.setWindowModified(current_batch.is_modified)
         else:
