@@ -1,15 +1,17 @@
 [build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "PackY"
 version = "0.9.0.0"
 authors = [
-  {name = "Marie-Neige Chapel", email = ""},
-  {name = "Joseph Garnier", email = ""},
+  {name = "Marie-Neige Chapel", email = "none@none.com"},
+  {name = "Joseph Garnier", email = "none@none.com"},
 ]
 maintainers = [
-  {name = "Marie-Neige Chapel", email = ""},
-  {name = "Joseph Garnier", email = ""},
+  {name = "Marie-Neige Chapel", email = "none@none.com"},
+  {name = "Joseph Garnier", email = "none@none.com"},
 ]
 description = "PackY is a simple and intuitive software for creating batch file archives."
 readme = "README.md"
@@ -19,7 +21,6 @@ keywords = ["pyside", "zip", "packager", "archive"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: End Users/Desktop",
-  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
   "Topic :: Desktop Environment :: File Managers",
   "Programming Language :: Python :: 3.14",
   "Private :: Do Not Upload",
@@ -48,7 +49,7 @@ Repository = "https://github.com/mnchapel/packy"
 "Bug Tracker" = "https://github.com/mnchapel/packy/issues"
 Changelog = "https://github.com/mnchapel/packy/CHANGELOG.md"
 
-[tool.distutils.build_exe]
+[tool.cxfreeze.build_exe]
 includes = ["constants", "core", "models", "task", "ui", "utils", "views", "widgets"]
 excludes = ["tkinter", "unittest"]
 include_files = ["resources"]
@@ -104,9 +105,11 @@ files = [
   "packy/core/__init__.py",
   "packy/core/app.py",
   "packy/core/app_config.py",
+  "packy/core/app_lifecycle.py",
   "packy/core/archiver.py",
   "packy/core/archiver_config_model.py",
   "packy/core/archiver_config_panel.py",
+  "packy/core/archiver_settings.py",
   "packy/core/batch.py",
   "packy/core/batch_workspace.py",
   "packy/core/batch_workspace_dialogs.py",
