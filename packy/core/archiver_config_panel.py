@@ -117,7 +117,7 @@ class ArchiverConfigPanel(QObject, Configurable, metaclass=FinalMeta):
         """Map the archive configuration widgets to the data model."""
         self._config_mapper = QDataWidgetMapper(self)
         self._config_mapper.setObjectName("ArchiverWidgetMapper")
-        self._config_mapper.setSubmitPolicy(QDataWidgetMapper.SubmitPolicy.AutoSubmit)
+        self._config_mapper.setSubmitPolicy(QDataWidgetMapper.SubmitPolicy.ManualSubmit)
         self._config_mapper.setOrientation(Qt.Orientation.Vertical)
         self._config_mapper.setModel(self._model)
         self._config_mapper.addMapping(
@@ -134,6 +134,15 @@ class ArchiverConfigPanel(QObject, Configurable, metaclass=FinalMeta):
             self._ui.compression_level,
             ArchiverConfigModel.Field.COMPRESSION_LEVEL,
             b"currentIndex",
+        )
+        self._format_group_widget.button_clicked.connect(
+            self._config_mapper.submit,
+        )
+        self._ui.compression_method.currentIndexChanged.connect(
+            self._config_mapper.submit,
+        )
+        self._ui.compression_level.currentIndexChanged.connect(
+            self._config_mapper.submit,
         )
         self._config_mapper.toFirst()
 
@@ -175,6 +184,7 @@ class ArchiverConfigPanel(QObject, Configurable, metaclass=FinalMeta):
 
         self._model.set_current_batch(new_batch)
         self._update_enabled_state()
+        self._config_mapper.toFirst()
 
     # -------------------------------------------------------------------------
     def _update_enabled_state(self) -> None:
