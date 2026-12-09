@@ -154,12 +154,12 @@ For UI design, [Qt Designer](https://doc.qt.io/qt-6/qtdesigner-manual.html) is r
     - To install them *one by one*:
 
       ```bash
-      pip install pyside6
-      pip install pyyaml
-      pip install jsonschema
-      pip install pytest
-      pip install pytest-mock
-      pip install pytest-qt
+      pip install pyside6==6.11.0
+      pip install pyyaml==6.0.3
+      pip install jsonschema==4.26.0
+      pip install pytest==9.0.3
+      pip install pytest-mock==3.15.1
+      pip install pytest-qt==4.5.0
       ```
 
 4. Regenerate the Qt Python stub files using the `pyside6-genpyi` tool to enable the `snake_case` features and properties in the Qt API:
