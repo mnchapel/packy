@@ -49,7 +49,7 @@ class MainWindow(QMainWindow):
     ) -> None:
         super().__init__(parent)
 
-        self._log_folder_path: Final[Path] = Path(config.LOG_FILE_PATH).parent
+        self._log_folder_path: Final[Path] = Path(config.log_file_path).parent
         self._settings: Final[UserSettings] = settings
 
         self._setup_ui(config)
@@ -59,7 +59,7 @@ class MainWindow(QMainWindow):
         self._setup_menu_connections(config)
 
         self._batch_workspace: BatchWorkspace = BatchWorkspace(
-            config.MAX_RECENT_BATCHES,
+            config.max_recent_batches,
             self,
         )
         self._archiver_config_panel: ArchiverConfigPanel = ArchiverConfigPanel(
@@ -92,7 +92,7 @@ class MainWindow(QMainWindow):
         separator.setObjectName("separator_clear_list")
 
         self._recent_batch_actions: list[QAction] = []
-        for _ in range(config.MAX_RECENT_BATCHES):
+        for _ in range(config.max_recent_batches):
             action = QAction(self)
             action.setVisible(False)
             action.triggered.connect(partial(self._open_recent_batch, action))

@@ -129,9 +129,9 @@ def app_config(mocker: MockerFixture, tmp_path: Path) -> AppConfig:
         return_value=log_path,
     )
     return AppConfig(
-        DEFAULT_LANGUAGE_CODE="en-US",
-        MAX_RECENT_BATCHES=3,
-        VERSION="1.2.3",
+        default_language_code="en-US",
+        max_recent_batches=3,
+        version="1.2.3",
     )
 
 

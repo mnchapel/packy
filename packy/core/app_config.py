@@ -13,28 +13,28 @@ from PySide6.QtCore import QStandardPaths
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Final, final
+from typing import final
 
 
 ###############################################################################
 @final
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class AppConfig:
     """Store immutable application configuration values.
 
     Attributes:
-        DEFAULT_LANGUAGE_CODE (Final[str]): Default locale code used by the
+        default_language_code (str): Default locale code used by the
           application.
-        MAX_RECENT_BATCHES (Final[int]): Maximum number of recent batches retained.
-        VERSION (Final[str]): Application version.
-        LOG_FILE_PATH (Final[Path]): Log file path for the current execution
+        MAX_RECENT_BATCHES (int): Maximum number of recent batches retained.
+        VERSION (str): Application version.
+        LOG_FILE_PATH (Path): Log file path for the current execution
           environment.
     """
 
-    DEFAULT_LANGUAGE_CODE: Final[str] = "en-US"
-    MAX_RECENT_BATCHES: Final[int] = 5
-    VERSION: Final[str] = "0.9.0.0"
-    LOG_FILE_PATH: Final[Path] = field(
+    default_language_code: str = "en-US"
+    max_recent_batches: int = 5
+    version: str = "0.9.0.0"
+    log_file_path: Path = field(
         init=False,
         default_factory=lambda: AppConfig._determine_log_path(),  # noqa: PLW0108
     )

@@ -40,7 +40,7 @@ def main() -> int:
     try:
         # Initialize logging
         config: AppConfig = AppConfig()
-        has_started = Logger.start(config.LOG_FILE_PATH)
+        has_started = Logger.start(config.log_file_path)
         if not has_started:
             QtCore.qWarning("Debug logger has been started twice!")
 

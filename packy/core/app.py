@@ -96,11 +96,11 @@ class App(QApplication):
             self.setOrganizationDomain("packy.com")
             self.setApplicationName("PackY")
             self.setApplicationDisplayName("PackY")
-            self.setApplicationVersion(config.VERSION)
+            self.setApplicationVersion(config.version)
 
             # Initialize localization
             self._localization = Localization()
-            self._localization.install_translators(config.DEFAULT_LANGUAGE_CODE)
+            self._localization.install_translators(config.default_language_code)
 
             # Initialize configurations
             self._config = config

@@ -143,7 +143,7 @@ def launched_app(
 
     try:
         # Initialize logging
-        has_started = Logger.start(app_config.LOG_FILE_PATH)
+        has_started = Logger.start(app_config.log_file_path)
         if not has_started:
             QtCore.qWarning("Debug logger cannot be started!")
             pytest.fail("Debug logger cannot be started")

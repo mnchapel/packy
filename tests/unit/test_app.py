@@ -356,7 +356,7 @@ class TestAppInitialize:
         assert app.organizationDomain() == "packy.com"
         assert app.applicationName() == "PackY"
         assert app.applicationDisplayName() == "PackY"
-        assert app.applicationVersion() == app_config.VERSION
+        assert app.applicationVersion() == app_config.version
 
         assert app.localization is dependency_mocks.localization
         assert app._config is app_config  # pyright: ignore[reportPrivateUsage]
@@ -364,7 +364,7 @@ class TestAppInitialize:
         assert app.main_window is None
         dependency_mocks.localization_cls.assert_called_once_with()
         dependency_mocks.localization.install_translators.assert_called_once_with(
-            app_config.DEFAULT_LANGUAGE_CODE,
+            app_config.default_language_code,
         )
         dependency_mocks.settings_cls.assert_called_once_with(app)
         dependency_mocks.main_window_cls.assert_not_called()
@@ -406,7 +406,7 @@ class TestAppInitialize:
         assert app.main_window is None
         dependency_mocks.localization_cls.assert_called_once_with()
         dependency_mocks.localization.install_translators.assert_called_once_with(
-            app_config.DEFAULT_LANGUAGE_CODE,
+            app_config.default_language_code,
         )
         dependency_mocks.settings_cls.assert_called_once_with(app)
         dependency_mocks.main_window_cls.assert_not_called()
@@ -443,7 +443,7 @@ class TestAppInitialize:
         assert app.main_window is None
         dependency_mocks.localization_cls.assert_called_once_with()
         dependency_mocks.localization.install_translators.assert_called_once_with(
-            app_config.DEFAULT_LANGUAGE_CODE,
+            app_config.default_language_code,
         )
         dependency_mocks.settings_cls.assert_not_called()
         dependency_mocks.main_window_cls.assert_not_called()
@@ -467,8 +467,8 @@ class TestAppInitialize:
             call(),
         ]
         assert dependency_mocks.localization.install_translators.call_args_list == [
-            call(app_config.DEFAULT_LANGUAGE_CODE),
-            call(app_config.DEFAULT_LANGUAGE_CODE),
+            call(app_config.default_language_code),
+            call(app_config.default_language_code),
         ]
         dependency_mocks.settings_cls.assert_called_once_with(app)
         dependency_mocks.main_window_cls.assert_not_called()
